@@ -17,6 +17,7 @@
 | Task02 | 场景识别与 API 工程化（P1 + D1） | ✅ 已完成 | [Task02-场景识别与API工程化](notes/Task02-场景识别与API工程化.md) · [思维导图](notes/Task02-思维导图.md) |
 | Task03 | Agentic RAG 与 AI 应用数据层（P2 + D2） | ✅ 已完成 | [Task03-AgenticRAG与数据层](notes/Task03-AgenticRAG与数据层.md) |
 | Task04 | AI Native 数据层实战 + SQL × AI（D2 实战 + I3） | ✅ 已完成 | [Task04-AI原生数据层与AIFunctions](notes/Task04-AI原生数据层与AIFunctions.md) |
+| Task05 | 记忆系统设计 + File SQL for AI Agent（P3 + I4） | ✅ 已完成 | [Task05-记忆系统与FileSQL](notes/Task05-记忆系统与FileSQL.md) |
 
 > 后续 Task 按群公告节奏补充。
 
@@ -32,7 +33,8 @@ Easy-Data-x-AI/
     ├── Task02-场景识别与API工程化.md         # P1 场景识别 + D1 API 工程化（含分节心得 / 结构速览）
     ├── Task02-思维导图.md                    # Task02 复盘思维导图（Mermaid + 纯文本）
     ├── Task03-AgenticRAG与数据层.md          # P2 Agentic RAG + D2 数据层
-    └── Task04-AI原生数据层与AIFunctions.md   # D2 数据层实战 + I3 SQL × AI
+    ├── Task04-AI原生数据层与AIFunctions.md   # D2 数据层实战 + I3 SQL × AI
+    └── Task05-记忆系统与FileSQL.md           # P3 Agent 记忆系统 + I4 File SQL
 ```
 
 ---
@@ -78,6 +80,20 @@ Easy-Data-x-AI/
 - D2 与 I3 合起来：数据层是地基（存得对、查得准），SQL 是入口（让业务用最熟的方式调用模型），两者对齐的是同一件事——把数据放在离使用最近的地方。
 
 ---
+
+## Task05 一句话结论
+
+**Agent 失忆不是模型问题，是数据问题**；记忆系统真正的难点不是「存进去」，而是「忘得对」。
+
+- P3 把记忆拆成 CoALA 四类：短期（便利贴）、语义（百科全书）、情景（日记本）、程序（操作手册），其中只有程序记忆能被 Agent 自己改写——这正好接上 P4 的 Skill。
+- 读取不是按时间线翻日记，而是语义检索 + 遗忘打分：`最终排名 ≈ 语义相关度 × 遗忘分数`，遗忘分数 = 初始权重 × 时间衰减（艾宾浩斯 R(t)=e^(-λt)，1 小时只剩 44%）。
+- 淘汰要有三级：降权（默认，只影响排序）→ 归档（分数 <0.3 或超 30 天未访问）→ 硬淘汰（分数 <0.1 或写入 7 天内从未被用到），硬删必须主库/向量/缓存三级联，否则留下「幽灵记忆」。
+- 多 Agent 的默认答案是隔离：三层命名空间（用户 > Agent > 项目）+ 三档可见性（私有 / 组内共享 / 用户级共享），共享必须显式授权，不能靠默认放开。
+- I4 的 File SQL 不是「让 SQL 读文件」这么简单，价值全在工程约束：文件是**语句级临时关系**，扩表名要在同一条语句里现算；Schema 在编译期扫描推断，用确定性换扫描成本；文件指纹 `device+inode+size+mtime_ns` 一变就必须报 `FILE_CHANGED`，因为指纹不等于快照。
+- 两边其实是同一个道理：**记忆的边界是「什么该进上下文」，File SQL 的边界是「什么能进查询」**——都是先划清能力边界，再谈能力。
+
+---
+
 
 ## 本地环境（我的实际配置）
 
