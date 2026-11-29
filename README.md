@@ -17,6 +17,7 @@
 | Task02 | 场景识别与 API 工程化（P1 + D1） | ✅ 已完成 | [Task02-场景识别与API工程化](notes/Task02-场景识别与API工程化.md) · [思维导图](notes/Task02-思维导图.md) |
 | Task03 | Agentic RAG 与 AI 应用数据层（P2 + D2） | ✅ 已完成 | [Task03-AgenticRAG与数据层](notes/Task03-AgenticRAG与数据层.md) |
 | Task04 | AI Native 数据层实战 + SQL × AI（D2 实战 + I3） | ✅ 已完成 | [Task04-AI原生数据层与AIFunctions](notes/Task04-AI原生数据层与AIFunctions.md) |
+| Task05 | Agent 记忆系统设计 + File SQL（P3 + I4） | ✅ 已完成 | [Task05-记忆系统设计与FileSQL](notes/Task05-记忆系统设计与FileSQL.md) |
 
 > 后续 Task 按群公告节奏补充。
 
@@ -32,7 +33,8 @@ Easy-Data-x-AI/
     ├── Task02-场景识别与API工程化.md         # P1 场景识别 + D1 API 工程化（含分节心得 / 结构速览）
     ├── Task02-思维导图.md                    # Task02 复盘思维导图（Mermaid + 纯文本）
     ├── Task03-AgenticRAG与数据层.md          # P2 Agentic RAG + D2 数据层
-    └── Task04-AI原生数据层与AIFunctions.md   # D2 数据层实战 + I3 SQL × AI
+    ├── Task04-AI原生数据层与AIFunctions.md   # D2 数据层实战 + I3 SQL × AI
+    └── Task05-记忆系统设计与FileSQL.md       # P3 记忆系统设计 + I4 File SQL
 ```
 
 ---
@@ -76,6 +78,17 @@ Easy-Data-x-AI/
 - d2_5 的实验很诚实：四种分块策略 Recall@3 都是 80%，说明小语料上换策略看不出差别，选型只能靠自己的 20–50 条真实 query 跑 Recall@K。
 - I3 改变了 SQL 的印象：AI 函数是「长得像 SQL 函数的远程网络调用」——请求数按行数膨胀、超时导致重复推理重复计费、ROLLBACK 撤不回已发生的推理，所以要用「事务内固化输入 + 事务外调模型」。
 - D2 与 I3 合起来：数据层是地基（存得对、查得准），SQL 是入口（让业务用最熟的方式调用模型），两者对齐的是同一件事——把数据放在离使用最近的地方。
+
+---
+
+## Task05 一句话结论
+
+记忆系统的及格线是**会忘、会裁决、用户信得过**；File SQL 的边界是「只查一次的文件，就别先制造一套临时数据工程」，让 Agent 用受控 SQL 把文件当成语句级临时关系。
+
+- P3 把 F0/F2 提过的 Memory 落成产品设计：失忆是因为上下文工作台会被清空，记忆必须建在模型之外；长期记忆按 CoALA 分成语义、情景、程序三种，难的不是存而是按遗忘分数降权，冲突要先判形态再选策略，用户要能查看和修正，多 Agent 要用命名空间划界。
+- LOCOMO 的对比很清醒：有选择的记忆 + 时效性衰减准确率 78.7%，把全部历史塞进窗口只有 52.9%——记更多不等于记更好。
+- I4 把 Task04 的 SQL 入口推到了文件上：`read_csv` 不是偷偷执行查询的字符串函数，而是编译期暴露 Schema 的临时关系；Reader 只出批次，JOIN 和聚合仍归本地 SQL 引擎，路径必须走统一 Path Guard。
+- P3 与 I4 合起来：记忆是跨对话的持久数据层，File SQL 是贴着文件的一次性入口，两者对齐的仍是同一件事——让对的数据在对的时机、以受控的方式进入上下文。
 
 ---
 
