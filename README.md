@@ -18,6 +18,7 @@
 | Task03 | Agentic RAG 与 AI 应用数据层（P2 + D2） | ✅ 已完成 | [Task03-AgenticRAG与数据层](notes/Task03-AgenticRAG与数据层.md) |
 | Task04 | AI Native 数据层实战 + SQL × AI（D2 实战 + I3） | ✅ 已完成 | [Task04-AI原生数据层与AIFunctions](notes/Task04-AI原生数据层与AIFunctions.md) |
 | Task05 | 记忆系统设计 + File SQL for AI Agent（P3 + I4） | ✅ 已完成 | [Task05-记忆系统与FileSQL](notes/Task05-记忆系统与FileSQL.md) |
+| Task06 | Agentic RAG 实战 + AI 列（D3 + I5） | ✅ 已完成 | [Task06-AgenticRAG实战与AI列](notes/Task06-AgenticRAG实战与AI列.md) · [思维导图](notes/Task06-思维导图.md) · [AI 提效 SOP 与习题](notes/Task06-AI提效SOP与习题.md) |
 
 > 后续 Task 按群公告节奏补充。
 
@@ -34,7 +35,10 @@ Easy-Data-x-AI/
     ├── Task02-思维导图.md                    # Task02 复盘思维导图（Mermaid + 纯文本）
     ├── Task03-AgenticRAG与数据层.md          # P2 Agentic RAG + D2 数据层
     ├── Task04-AI原生数据层与AIFunctions.md   # D2 数据层实战 + I3 SQL × AI
-    └── Task05-记忆系统与FileSQL.md           # P3 Agent 记忆系统 + I4 File SQL
+    ├── Task05-记忆系统与FileSQL.md           # P3 Agent 记忆系统 + I4 File SQL
+    ├── Task06-AgenticRAG实战与AI列.md        # D3 Agentic RAG 实战 + I5 AI 列（含分节心得 / 结构速览）
+    ├── Task06-思维导图.md                    # Task06 主线全流程思维导图（Mermaid + 纯文本）
+    └── Task06-AI提效SOP与习题.md             # 道法术器分层 SOP + 20 道习题 + 9 道实操题
 ```
 
 ---
@@ -91,6 +95,19 @@ Easy-Data-x-AI/
 - 多 Agent 的默认答案是隔离：三层命名空间（用户 > Agent > 项目）+ 三档可见性（私有 / 组内共享 / 用户级共享），共享必须显式授权，不能靠默认放开。
 - I4 的 File SQL 不是「让 SQL 读文件」这么简单，价值全在工程约束：文件是**语句级临时关系**，扩表名要在同一条语句里现算；Schema 在编译期扫描推断，用确定性换扫描成本；文件指纹 `device+inode+size+mtime_ns` 一变就必须报 `FILE_CHANGED`，因为指纹不等于快照。
 - 两边其实是同一个道理：**记忆的边界是「什么该进上下文」，File SQL 的边界是「什么能进查询」**——都是先划清能力边界，再谈能力。
+
+---
+
+## Task06 一句话结论
+
+**「混合检索更好」不是观点，是实验结果；而 Agentic RAG 的「Agentic」不在用大模型，在能根据中间结果改变下一步。**
+
+- D3 同一批查询只换检索策略：纯向量在版本号（4.2.1 vs 4.1.0）、错误码（E-4012 vs E-4013）、季度（Q3 vs Q2）、函数名这四类精确查询上全部失手，混合检索全部命中；而纯语义查询两者都命中——说明混合检索是在语义之上补精确匹配，不是取舍。
+- 但收益要连代价一起读：Hit@1 0.72→0.88（+16pp），代价是 P95 +10.0%、平均上下文 Token +37.3%。所以正确姿势不是默认全开，而是按查询类型路由（精确标识符多走混合，纯语义+紧延迟走向量）。
+- D3 真正落地在六段链路：`analyze_query` 把精确实体从语义模型手里抢回来当过滤条件 → `build_retrieval_plan` 路由 → 权限过滤先于 RRF 融合 → `grade_evidence` 生成前过滤 → `validate_answer` 做**声明级**校验（引用必须支持结论，不只是格式合规）→ 失败最多补搜一次，否则稳定拒答。
+- I5 把模型调用从「应用里的函数」升格成「数据库里的列」：用户只维护 `content`，数据库维护 `language` / `tags` / `emb`。生命周期拆成 T1（写源数据、旧值失效、登记）→ 异步执行（不属于任何事务）→ T2（验版本、同组整体发布、更新索引）。
+- I5 最值得抄的设计是「同组结果整体发布」——三列全成功才一起生效，杜绝「新语言 + 旧标签 + 旧向量」这种从未存在过的数据状态；最硬的约束是版本校验——旧请求晚回不能覆盖新版本，DELETE 后迟到结果不能复活数据，未完成/失败/旧源数据的结果不能通过任何索引被搜出。
+- 两篇的共同前提：**模型调用是不可靠的外部世界，数据库才是确定性的边界**。D3 管「数据怎么可靠地读进模型」，I5 管「模型结果怎么可靠地写回数据」。
 
 ---
 
