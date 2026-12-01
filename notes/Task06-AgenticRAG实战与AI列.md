@@ -4,6 +4,8 @@
 > 本次任务：Task06 Agentic RAG 实战 + AI 列（开发者篇 D3 + 产业应用篇 I5）
 > 本次读了：D3《实践出真知 —— Agentic RAG 实战》 + I5《AI 列 —— 模型驱动派生数据的自动维护》
 > 教程地址：<https://datawhalechina.github.io/easy-data-x-ai/course-intro.html> · 课程仓库：<https://github.com/datawhalechina/easy-data-x-ai>
+> 配套阅读：[主线思维导图](Task06-思维导图.md) · [AI 提效 SOP（道法术器）+ 习题与实操题](Task06-AI提效SOP与习题.md)
+> 飞书文档：[笔记](https://tcnb3a3fuvtb.feishu.cn/docx/SlCkdB1IAoyFjCxEkkqc604Rnud) · [思维导图](https://tcnb3a3fuvtb.feishu.cn/docx/CFNMdLNZ8o9L45x2PKXcK5g6nFg) · [SOP 与习题](https://tcnb3a3fuvtb.feishu.cn/docx/KVshdCCQuoeuz5xTHG5cmx4mnph)
 >
 > 说明：带「教程原话」标记的是课程里的说法和数字；带「我的理解」的是我自己想明白的部分，不代表课程结论。
 
