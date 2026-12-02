@@ -541,6 +541,8 @@ I5 给了「一套最小验收流程」，也给了「能力边界」和「清�
 > 笔记链接：<https://github.com/phucmanh146-dot/Easy-Data-x-AI/blob/main/notes/Task06-AgenticRAG%E5%AE%9E%E6%88%98%E4%B8%8EAI%E5%88%97.md>
 > 来源标注：内容依据 Datawhale 课程「Easy Data × AI」开发者篇 D3《实践出真知 —— Agentic RAG 实战》与产业应用篇 I5《AI 列 —— 模型驱动派生数据的自动维护》整理，原文见 <https://github.com/datawhalechina/easy-data-x-ai>（CC BY-NC-SA 4.0）。
 
+完整 10 项飞书表单填写稿：[`notes/Task06-飞书打卡答案.md`](Task06-飞书打卡答案.md)
+
 ## 附一：分节心得（D3 / I5 / 呼应）
 
 > 按课程结构分段记的收获。和第五节「五条体会」的区别：这里跟着章节走，那五条是跨章节的结论。

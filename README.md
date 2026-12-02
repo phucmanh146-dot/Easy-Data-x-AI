@@ -38,7 +38,8 @@ Easy-Data-x-AI/
     ├── Task05-记忆系统与FileSQL.md           # P3 Agent 记忆系统 + I4 File SQL
     ├── Task06-AgenticRAG实战与AI列.md        # D3 Agentic RAG 实战 + I5 AI 列（含分节心得 / 结构速览）
     ├── Task06-思维导图.md                    # Task06 主线全流程思维导图（Mermaid + 纯文本）
-    └── Task06-AI提效SOP与习题.md             # 道法术器分层 SOP + 20 道习题 + 9 道实操题
+    ├── Task06-AI提效SOP与习题.md             # 道法术器分层 SOP + 20 道习题 + 9 道实操题
+    └── Task06-飞书打卡答案.md                # Task06 Normal 模式飞书打卡 10 项填写稿
 ```
 
 ---
